@@ -54,7 +54,7 @@ def sc(b,x):
  if abs(F(x[1])[0]-F(x[0])[0])!=2:return 0
  fa,ra=F(x[0]);fc,rc=F(x[1]);q=b[I((fa+fc)//2,(ra+rc)//2)]
  return(300 if q in"BW" else 100)+(40 if b[x[0]] in"bw" and F(x[-1])[1] in(0,7) else 0)
-N=[0];C=12000;T={}
+N=[0];C=12000;T={};K={}
 class X(Exception):pass
 def Q(b,s,a,be,pl):
  N[0]+=1
@@ -88,12 +88,12 @@ def S(b,s,d,a,be,pl):
   if any(abs(F(x[1])[0]-F(x[0])[0])==2 for x in m):return Q(b,s,a,be,1)
   v=V(b);return v if s=="b" else-v
  o="w" if s=="b" else"b";a0=a;e0=be;bv=-10**9;bb=None
- m.sort(key=lambda x:(x!=bm,-sc(b,x)))
+ m.sort(key=lambda x:(x!=bm,tuple(x)!=K.get(pl),-sc(b,x)))
  for x in m:
   v=-S(A(b,x),o,d-1,-be,-a,pl+1)
   if v>bv:bv,bb=v,x
   if v>a:a=v
-  if a>=be:break
+  if a>=be:K[pl]=tuple(x);break
  if len(T)>200000:T.clear()
  T[k]=(bv,2 if bv<=a0 else 1 if bv>=e0 else 0,bb)
  return bv
